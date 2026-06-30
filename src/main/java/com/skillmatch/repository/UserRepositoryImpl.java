@@ -1,0 +1,60 @@
+package com.skillmatch.repository;
+
+import com.skillmatch.domain.Role;
+import com.skillmatch.domain.User;
+import com.skillmatch.domain.UserFactory;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+public class UserRepositoryImpl implements UserRepository {
+
+    @Override
+    public void save(User user) {
+        String sql = "INSERT INTO users (email, name, password, role) VALUES (?, ?, ?, ?)";
+        try {
+            Connection conn = DBConnection.getInstance().getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
+            pstmt.setString(1, user.getEmail());
+            pstmt.setString(2, user.getName());
+            pstmt.setString(3, user.getPassword());
+            pstmt.setString(4, user.getRole().name());
+            
+            pstmt.executeUpdate();
+            
+            ResultSet rs = pstmt.getGeneratedKeys();
+            if (rs.next()) {
+                user.setId(rs.getLong(1));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error saving user", e);
+        }
+    }
+
+    @Override
+    public User findByEmail(String email) {
+        String sql = "SELECT id, email, name, password, role FROM users WHERE email = ?";
+        try {
+            Connection conn = DBConnection.getInstance().getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, email);
+            
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                User user = UserFactory.createUser(
+                        rs.getString("email"),
+                        rs.getString("name"),
+                        rs.getString("password"),
+                        Role.valueOf(rs.getString("role"))
+                );
+                user.setId(rs.getLong("id"));
+                return user;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error finding user by email", e);
+        }
+        return null;
+    }
+}
