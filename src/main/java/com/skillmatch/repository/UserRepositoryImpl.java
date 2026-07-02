@@ -3,6 +3,7 @@ package com.skillmatch.repository;
 import com.skillmatch.domain.Role;
 import com.skillmatch.domain.User;
 import com.skillmatch.domain.UserFactory;
+import com.skillmatch.repository.util.DBConnection;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -56,5 +57,29 @@ public class UserRepositoryImpl implements UserRepository {
             throw new RuntimeException("Error finding user by email", e);
         }
         return null;
+    }
+
+    @Override
+    public java.util.List<User> findAllNewcomers() {
+        java.util.List<User> newcomers = new java.util.ArrayList<>();
+        String sql = "SELECT id, email, name, password, role FROM users WHERE role = 'NEWCOMER'";
+        try {
+            Connection conn = DBConnection.getInstance().getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                User user = UserFactory.createUser(
+                        rs.getString("email"),
+                        rs.getString("name"),
+                        rs.getString("password"),
+                        Role.valueOf(rs.getString("role"))
+                );
+                user.setId(rs.getLong("id"));
+                newcomers.add(user);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error finding all newcomers", e);
+        }
+        return newcomers;
     }
 }

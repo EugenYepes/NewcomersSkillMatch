@@ -15,6 +15,10 @@
     <h2>Welcome to the Counselor Panel, <%= user.getName() %>!</h2>
     <p>Manage your postings here.</p>
     
+    <ul>
+        <li><a href="${pageContext.request.contextPath}/recommendations">Personalized Recommendations Tool</a></li>
+    </ul>
+    
     <!-- Counselor content goes here -->
     
     <br>

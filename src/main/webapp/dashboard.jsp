@@ -15,6 +15,10 @@
     <h2>Welcome to the Newcomer Dashboard, <%= user.getName() %>!</h2>
     <p>Your email is: <%= user.getEmail() %></p>
     
+    <ul>
+        <li><a href="${pageContext.request.contextPath}/profile">My Profile</a></li>
+    </ul>
+    
     <!-- Dashboard content goes here -->
     
     <br>
