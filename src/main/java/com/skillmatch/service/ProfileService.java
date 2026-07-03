@@ -13,13 +13,14 @@ public class ProfileService {
         this.profileRepository = new ProfileRepositoryImpl();
     }
 
-    public void updateProfile(Long userId, String[] skills, String[] education, String[] languages, String location) {
+    public void updateProfile(Long userId, String[] skills, String[] education, String[] languages, String location, String resumeBase64) {
         Profile profile = new ProfileBuilder()
                 .withUserId(userId)
                 .withSkills(skills)
                 .withEducation(education)
                 .withLanguages(languages)
                 .withLocation(location)
+                .withResumeBase64(resumeBase64)
                 .build();
                 
         profileRepository.saveOrUpdate(profile);

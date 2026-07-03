@@ -1,0 +1,58 @@
+package com.skillmatch.controller;
+
+import com.skillmatch.domain.JobPosting;
+import com.skillmatch.domain.Role;
+import com.skillmatch.domain.User;
+import com.skillmatch.service.ApplicationService;
+import com.skillmatch.service.JobService;
+import com.skillmatch.service.AnalyticsService;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+import java.io.IOException;
+import java.util.List;
+
+@WebServlet("/jobs")
+public class JobsServlet extends HttpServlet {
+
+    private JobService jobService;
+    private ApplicationService applicationService;
+    private AnalyticsService analyticsService;
+
+    @Override
+    public void init() {
+        this.jobService = new JobService();
+        this.applicationService = new ApplicationService();
+        this.analyticsService = new AnalyticsService();
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        HttpSession session = request.getSession(false);
+        if (session == null || session.getAttribute("user") == null) {
+            response.sendRedirect(request.getContextPath() + "/login");
+            return;
+        }
+
+        User user = (User) session.getAttribute("user");
+        if (user.getRole() != Role.NEWCOMER) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Only newcomers can view and apply to jobs here.");
+            return;
+        }
+
+        List<JobPosting> jobs = jobService.getAllJobs();
+        request.setAttribute("jobs", jobs);
+        request.setAttribute("applicationService", applicationService); // To check hasApplied in JSP
+        
+        // Log job type views
+        for (JobPosting job : jobs) {
+            analyticsService.logJobTypeView(job.getJobType());
+        }
+        
+        request.getRequestDispatcher("/jobs.jsp").forward(request, response);
+    }
+}

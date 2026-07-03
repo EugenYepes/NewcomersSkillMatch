@@ -9,6 +9,7 @@ public class Profile {
     private List<String> education;
     private List<String> languages;
     private String location;
+    private String resumeBase64;
 
     public Profile() {
         this.skills = new ArrayList<>();
@@ -54,5 +55,13 @@ public class Profile {
 
     public void setLocation(String location) {
         this.location = location;
+    }
+
+    public String getResumeBase64() {
+        return resumeBase64;
+    }
+
+    public void setResumeBase64(String resumeBase64) {
+        this.resumeBase64 = resumeBase64;
     }
 }

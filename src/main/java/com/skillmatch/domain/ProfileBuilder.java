@@ -10,6 +10,7 @@ public class ProfileBuilder {
     private List<String> education = new ArrayList<>();
     private List<String> languages = new ArrayList<>();
     private String location;
+    private String resumeBase64;
 
     public ProfileBuilder withUserId(Long userId) {
         this.userId = userId;
@@ -57,6 +58,11 @@ public class ProfileBuilder {
         return this;
     }
 
+    public ProfileBuilder withResumeBase64(String resumeBase64) {
+        this.resumeBase64 = resumeBase64;
+        return this;
+    }
+
     public Profile build() {
         Profile profile = new Profile();
         profile.setUserId(this.userId);
@@ -64,6 +70,7 @@ public class ProfileBuilder {
         profile.setEducation(this.education);
         profile.setLanguages(this.languages);
         profile.setLocation(this.location);
+        profile.setResumeBase64(this.resumeBase64);
         return profile;
     }
 }

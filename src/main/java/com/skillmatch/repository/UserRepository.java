@@ -7,4 +7,6 @@ public interface UserRepository {
     void save(User user);
     User findByEmail(String email);
     List<User> findAllNewcomers();
+    void updateEmailValidation(Long userId, boolean status);
+    void updatePassword(String email, String hashedPassword);
 }

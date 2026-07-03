@@ -39,11 +39,11 @@ public class LoginServlet extends HttpServlet {
             session.setAttribute("user", user);
 
             if (user.getRole() == Role.NEWCOMER) {
-                response.sendRedirect(request.getContextPath() + "/dashboard.jsp");
+                response.sendRedirect(request.getContextPath() + "/dashboard");
             } else if (user.getRole() == Role.COUNSELOR) {
                 response.sendRedirect(request.getContextPath() + "/postings.jsp");
             } else {
-                response.sendRedirect(request.getContextPath() + "/dashboard.jsp");
+                response.sendRedirect(request.getContextPath() + "/dashboard");
             }
         } else {
             request.setAttribute("error", "Invalid email or password");

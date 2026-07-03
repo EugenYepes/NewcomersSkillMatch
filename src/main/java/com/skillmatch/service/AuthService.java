@@ -33,4 +33,18 @@ public class AuthService {
         }
         return null;
     }
+
+    public void verifyEmail(Long userId) {
+        userRepository.updateEmailValidation(userId, true);
+    }
+
+    public boolean resetPassword(String email, String newPassword) {
+        User user = userRepository.findByEmail(email);
+        if (user != null) {
+            String hashedPassword = BCrypt.hashpw(newPassword, BCrypt.gensalt());
+            userRepository.updatePassword(email, hashedPassword);
+            return true;
+        }
+        return false;
+    }
 }

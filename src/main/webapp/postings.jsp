@@ -17,6 +17,9 @@
     
     <ul>
         <li><a href="${pageContext.request.contextPath}/recommendations">Personalized Recommendations Tool</a></li>
+        <li><a href="${pageContext.request.contextPath}/manage-jobs">Create Job Posting</a></li>
+        <li><a href="${pageContext.request.contextPath}/clients">Client Progress Dashboard</a></li>
+        <li><a href="${pageContext.request.contextPath}/analytics">Analytics Dashboard</a></li>
     </ul>
     
     <!-- Counselor content goes here -->

@@ -20,6 +20,8 @@
         
         <button type="submit">Login</button>
     </form>
+    
+    <p><a href="${pageContext.request.contextPath}/reset-password">Forgot Password?</a></p>
     <p>Don't have an account? <a href="${pageContext.request.contextPath}/register">Register here</a></p>
 </body>
 </html>

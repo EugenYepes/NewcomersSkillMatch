@@ -50,7 +50,7 @@
         <p style="color:green;">Profile updated successfully!</p>
     <% } %>
 
-    <form action="${pageContext.request.contextPath}/profile" method="post">
+    <form action="${pageContext.request.contextPath}/profile" method="post" enctype="multipart/form-data">
         
         <div class="dynamic-list">
             <label><strong>Skills:</strong></label>
@@ -114,10 +114,20 @@
             <input type="text" name="location" value="<%= loc %>" size="50"><br><br>
         </div>
 
+        <div>
+            <label><strong>Resume:</strong></label><br>
+            <input type="file" name="resume" accept=".pdf,.doc,.docx"><br>
+            <% if (profile != null && profile.getResumeBase64() != null && !profile.getResumeBase64().isEmpty()) { %>
+                <p><em>You have already uploaded a resume. Uploading a new one will replace it.</em></p>
+                <a href="data:application/octet-stream;base64,<%= profile.getResumeBase64() %>" download="resume">Download Existing Resume</a><br>
+            <% } %>
+            <br>
+        </div>
+
         <button type="submit">Save Profile</button>
     </form>
 
     <br>
-    <a href="${pageContext.request.contextPath}/dashboard.jsp">Back to Dashboard</a>
+    <a href="${pageContext.request.contextPath}/dashboard">Back to Dashboard</a>
 </body>
 </html>

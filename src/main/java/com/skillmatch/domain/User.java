@@ -6,6 +6,7 @@ public class User {
     private String name;
     private String password;
     private Role role;
+    private boolean emailValidated;
 
     public User() {}
 
@@ -14,6 +15,7 @@ public class User {
         this.name = name;
         this.password = password;
         this.role = role;
+        this.emailValidated = false;
     }
 
     public Long getId() {
@@ -54,5 +56,13 @@ public class User {
 
     public void setRole(Role role) {
         this.role = role;
+    }
+
+    public boolean isEmailValidated() {
+        return emailValidated;
+    }
+
+    public void setEmailValidated(boolean emailValidated) {
+        this.emailValidated = emailValidated;
     }
 }

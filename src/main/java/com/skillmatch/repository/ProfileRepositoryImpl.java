@@ -20,11 +20,12 @@ public class ProfileRepositoryImpl implements ProfileRepository {
             conn.setAutoCommit(false);
             
             // 1. Insert or Update profile table
-            String profileSql = "INSERT INTO profiles (user_id, location) VALUES (?, ?) " +
-                                "ON DUPLICATE KEY UPDATE location = VALUES(location)";
+            String profileSql = "INSERT INTO profiles (user_id, location, resume_base64) VALUES (?, ?, ?) " +
+                                "ON DUPLICATE KEY UPDATE location = VALUES(location), resume_base64 = VALUES(resume_base64)";
             try (PreparedStatement pstmt = conn.prepareStatement(profileSql)) {
                 pstmt.setLong(1, profile.getUserId());
                 pstmt.setString(2, profile.getLocation());
+                pstmt.setString(3, profile.getResumeBase64());
                 pstmt.executeUpdate();
             }
 
@@ -104,13 +105,14 @@ public class ProfileRepositoryImpl implements ProfileRepository {
 
         try {
             // 1. Fetch Profile
-            String profileSql = "SELECT location FROM profiles WHERE user_id = ?";
+            String profileSql = "SELECT location, resume_base64 FROM profiles WHERE user_id = ?";
             try (PreparedStatement pstmt = conn.prepareStatement(profileSql)) {
                 pstmt.setLong(1, userId);
                 try (ResultSet rs = pstmt.executeQuery()) {
                     if (rs.next()) {
                         found = true;
                         builder.withLocation(rs.getString("location"));
+                        builder.withResumeBase64(rs.getString("resume_base64"));
                     }
                 }
             }
