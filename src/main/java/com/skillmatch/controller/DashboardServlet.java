@@ -5,21 +5,18 @@ import com.skillmatch.domain.User;
 import com.skillmatch.service.ApplicationService;
 
 import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
 
-@WebServlet("/dashboard")
 public class DashboardServlet extends HttpServlet {
 
-    private ApplicationService applicationService;
+    private final ApplicationService applicationService;
 
-    @Override
-    public void init() {
-        this.applicationService = new ApplicationService();
+    public DashboardServlet(ApplicationService applicationService) {
+        this.applicationService = applicationService;
     }
 
     @Override

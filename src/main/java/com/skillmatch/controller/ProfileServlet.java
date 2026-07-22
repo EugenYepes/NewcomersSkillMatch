@@ -6,7 +6,6 @@ import com.skillmatch.service.ProfileService;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.MultipartConfig;
-import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -16,15 +15,13 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Base64;
 
-@WebServlet("/profile")
 @MultipartConfig(maxFileSize = 10485760) // 10MB limit
 public class ProfileServlet extends HttpServlet {
 
-    private ProfileService profileService;
+    private final ProfileService profileService;
 
-    @Override
-    public void init() {
-        this.profileService = new ProfileService();
+    public ProfileServlet(ProfileService profileService) {
+        this.profileService = profileService;
     }
 
     @Override

@@ -4,11 +4,9 @@ import com.skillmatch.domain.JobPosting;
 import com.skillmatch.domain.Role;
 import com.skillmatch.domain.User;
 import com.skillmatch.repository.UserRepository;
-import com.skillmatch.repository.UserRepositoryImpl;
 import com.skillmatch.service.RecommendationService;
 
 import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -16,16 +14,14 @@ import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet("/recommendations")
 public class RecommendationServlet extends HttpServlet {
 
-    private RecommendationService recommendationService;
-    private UserRepository userRepository;
+    private final RecommendationService recommendationService;
+    private final UserRepository userRepository;
 
-    @Override
-    public void init() {
-        this.recommendationService = new RecommendationService();
-        this.userRepository = new UserRepositoryImpl();
+    public RecommendationServlet(RecommendationService recommendationService, UserRepository userRepository) {
+        this.recommendationService = recommendationService;
+        this.userRepository = userRepository;
     }
 
     @Override

@@ -2,20 +2,18 @@ package com.skillmatch.service;
 
 import com.skillmatch.domain.*;
 import com.skillmatch.repository.JobRepository;
-import com.skillmatch.repository.JobRepositoryImpl;
 import com.skillmatch.repository.ProfileRepository;
-import com.skillmatch.repository.ProfileRepositoryImpl;
 
 import java.util.List;
 
 public class RecommendationService {
 
-    private JobRepository jobRepository;
-    private ProfileRepository profileRepository;
+    private final JobRepository jobRepository;
+    private final ProfileRepository profileRepository;
 
-    public RecommendationService() {
-        this.jobRepository = new JobRepositoryImpl();
-        this.profileRepository = new ProfileRepositoryImpl();
+    public RecommendationService(JobRepository jobRepository, ProfileRepository profileRepository) {
+        this.jobRepository = jobRepository;
+        this.profileRepository = profileRepository;
     }
 
     public List<JobPosting> getRecommendations(Long targetUserId, String strategyType, String filterLoc, String filterType, String filterLang) {

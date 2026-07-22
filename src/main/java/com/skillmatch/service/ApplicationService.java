@@ -4,9 +4,7 @@ import com.skillmatch.domain.Application;
 import com.skillmatch.domain.ApplicationStatus;
 import com.skillmatch.domain.JobPosting;
 import com.skillmatch.repository.ApplicationRepository;
-import com.skillmatch.repository.ApplicationRepositoryImpl;
 import com.skillmatch.repository.JobRepository;
-import com.skillmatch.repository.JobRepositoryImpl;
 
 import java.sql.Date;
 import java.sql.Timestamp;
@@ -14,12 +12,12 @@ import java.util.List;
 
 public class ApplicationService {
 
-    private ApplicationRepository applicationRepository;
-    private JobRepository jobRepository;
+    private final ApplicationRepository applicationRepository;
+    private final JobRepository jobRepository;
 
-    public ApplicationService() {
-        this.applicationRepository = new ApplicationRepositoryImpl();
-        this.jobRepository = new JobRepositoryImpl();
+    public ApplicationService(ApplicationRepository applicationRepository, JobRepository jobRepository) {
+        this.applicationRepository = applicationRepository;
+        this.jobRepository = jobRepository;
     }
 
     public boolean apply(Long userId, Long jobId) {

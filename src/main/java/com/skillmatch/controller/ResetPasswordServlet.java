@@ -3,20 +3,17 @@ package com.skillmatch.controller;
 import com.skillmatch.service.AuthService;
 
 import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-@WebServlet("/reset-password")
 public class ResetPasswordServlet extends HttpServlet {
 
-    private AuthService authService;
+    private final AuthService authService;
 
-    @Override
-    public void init() {
-        this.authService = new AuthService();
+    public ResetPasswordServlet(AuthService authService) {
+        this.authService = authService;
     }
 
     @Override

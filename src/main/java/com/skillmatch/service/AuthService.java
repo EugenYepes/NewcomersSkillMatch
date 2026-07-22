@@ -3,15 +3,14 @@ package com.skillmatch.service;
 import com.skillmatch.domain.User;
 import com.skillmatch.domain.UserFactory;
 import com.skillmatch.repository.UserRepository;
-import com.skillmatch.repository.UserRepositoryImpl;
 import org.mindrot.jbcrypt.BCrypt;
 
 public class AuthService {
     
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
 
-    public AuthService() {
-        this.userRepository = new UserRepositoryImpl();
+    public AuthService(UserRepository userRepository) {
+        this.userRepository = userRepository;
     }
 
     public boolean register(String email, String name, String password, String roleStr) {

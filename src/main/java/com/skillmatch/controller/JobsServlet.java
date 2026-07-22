@@ -8,7 +8,6 @@ import com.skillmatch.service.JobService;
 import com.skillmatch.service.AnalyticsService;
 
 import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -16,18 +15,16 @@ import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet("/jobs")
 public class JobsServlet extends HttpServlet {
 
-    private JobService jobService;
-    private ApplicationService applicationService;
-    private AnalyticsService analyticsService;
+    private final JobService jobService;
+    private final ApplicationService applicationService;
+    private final AnalyticsService analyticsService;
 
-    @Override
-    public void init() {
-        this.jobService = new JobService();
-        this.applicationService = new ApplicationService();
-        this.analyticsService = new AnalyticsService();
+    public JobsServlet(JobService jobService, ApplicationService applicationService, AnalyticsService analyticsService) {
+        this.jobService = jobService;
+        this.applicationService = applicationService;
+        this.analyticsService = analyticsService;
     }
 
     @Override

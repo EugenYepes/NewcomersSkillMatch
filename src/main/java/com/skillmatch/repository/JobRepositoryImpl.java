@@ -39,7 +39,7 @@ public class JobRepositoryImpl implements JobRepository {
 				pstmt.setString(paramIdx++, location.trim());
 			}
 			if (jobType != null && !jobType.trim().isEmpty()) {
-				pstmt.setString(paramIdx++, jobType.trim());
+				pstmt.setString(paramIdx, jobType.trim());
 			}
 
 			try (ResultSet rs = pstmt.executeQuery()) {

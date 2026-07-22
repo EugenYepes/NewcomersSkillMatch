@@ -6,8 +6,8 @@ import com.skillmatch.domain.User;
 import com.skillmatch.service.AnalyticsService;
 import com.skillmatch.service.ClientService;
 
+import javax.servlet.AsyncContext;
 import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -15,17 +15,18 @@ import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
 
-@WebServlet("/analytics")
 public class AnalyticsServlet extends HttpServlet {
 
-    private AnalyticsService analyticsService;
-    private ClientService clientService;
+    private final AnalyticsService analyticsService;
+    private final ClientService clientService;
+    private final ExecutorService executorService;
 
-    @Override
-    public void init() {
-        this.analyticsService = new AnalyticsService();
-        this.clientService = new ClientService();
+    public AnalyticsServlet(AnalyticsService analyticsService, ClientService clientService, ExecutorService executorService) {
+        this.analyticsService = analyticsService;
+        this.clientService = clientService;
+        this.executorService = executorService;
     }
 
     @Override
@@ -42,18 +43,33 @@ public class AnalyticsServlet extends HttpServlet {
             return;
         }
 
-        // PR0027: Track number of applications per user
-        List<ClientProgressDTO> clientProgress = clientService.getClientProgress();
-        request.setAttribute("clientProgress", clientProgress);
+        final AsyncContext asyncContext = request.startAsync();
+        
+        executorService.submit(() -> {
+            try {
+                // PR0027: Track number of applications per user
+                List<ClientProgressDTO> clientProgress = clientService.getClientProgress();
+                asyncContext.getRequest().setAttribute("clientProgress", clientProgress);
 
-        // PR0028: Track most viewed job categories
-        Map<String, Integer> mostViewedJobs = analyticsService.getMostViewedJobTypes();
-        request.setAttribute("mostViewedJobs", mostViewedJobs);
+                // PR0028: Track most viewed job categories
+                Map<String, Integer> mostViewedJobs = analyticsService.getMostViewedJobTypes();
+                asyncContext.getRequest().setAttribute("mostViewedJobs", mostViewedJobs);
 
-        // PR0029: Track counselor activity
-        List<String> activities = analyticsService.getCounselorActivities();
-        request.setAttribute("counselorActivities", activities);
+                // PR0029: Track counselor activity
+                List<String> activities = analyticsService.getCounselorActivities();
+                asyncContext.getRequest().setAttribute("counselorActivities", activities);
 
-        request.getRequestDispatcher("/analytics.jsp").forward(request, response);
+                asyncContext.dispatch("/analytics.jsp");
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
+    }
+
+    @Override
+    public void destroy() {
+        if (executorService != null) {
+            executorService.shutdown();
+        }
     }
 }

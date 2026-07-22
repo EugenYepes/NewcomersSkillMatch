@@ -1,16 +1,15 @@
 package com.skillmatch.service;
 
 import com.skillmatch.repository.AnalyticsRepository;
-import com.skillmatch.repository.AnalyticsRepositoryImpl;
 
 import java.util.List;
 import java.util.Map;
 
 public class AnalyticsService {
-    private AnalyticsRepository analyticsRepository;
+    private final AnalyticsRepository analyticsRepository;
 
-    public AnalyticsService() {
-        this.analyticsRepository = new AnalyticsRepositoryImpl();
+    public AnalyticsService(AnalyticsRepository analyticsRepository) {
+        this.analyticsRepository = analyticsRepository;
     }
 
     public void logJobTypeView(String jobType) {

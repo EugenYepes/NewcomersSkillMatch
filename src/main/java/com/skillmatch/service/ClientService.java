@@ -3,20 +3,18 @@ package com.skillmatch.service;
 import com.skillmatch.domain.ClientProgressDTO;
 import com.skillmatch.domain.User;
 import com.skillmatch.repository.ApplicationRepository;
-import com.skillmatch.repository.ApplicationRepositoryImpl;
 import com.skillmatch.repository.UserRepository;
-import com.skillmatch.repository.UserRepositoryImpl;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class ClientService {
-    private UserRepository userRepository;
-    private ApplicationRepository applicationRepository;
+    private final UserRepository userRepository;
+    private final ApplicationRepository applicationRepository;
 
-    public ClientService() {
-        this.userRepository = new UserRepositoryImpl();
-        this.applicationRepository = new ApplicationRepositoryImpl();
+    public ClientService(UserRepository userRepository, ApplicationRepository applicationRepository) {
+        this.userRepository = userRepository;
+        this.applicationRepository = applicationRepository;
     }
 
     public List<ClientProgressDTO> getClientProgress() {

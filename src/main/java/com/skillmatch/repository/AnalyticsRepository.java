@@ -1,6 +1,5 @@
 package com.skillmatch.repository;
 
-import com.skillmatch.domain.ClientProgressDTO;
 
 import java.util.List;
 import java.util.Map;

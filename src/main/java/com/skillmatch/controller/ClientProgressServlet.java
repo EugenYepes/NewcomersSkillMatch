@@ -6,7 +6,6 @@ import com.skillmatch.domain.User;
 import com.skillmatch.service.ClientService;
 
 import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -14,14 +13,12 @@ import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet("/clients")
 public class ClientProgressServlet extends HttpServlet {
 
-    private ClientService clientService;
+    private final ClientService clientService;
 
-    @Override
-    public void init() {
-        this.clientService = new ClientService();
+    public ClientProgressServlet(ClientService clientService) {
+        this.clientService = clientService;
     }
 
     @Override

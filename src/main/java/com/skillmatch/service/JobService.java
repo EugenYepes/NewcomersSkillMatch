@@ -2,15 +2,14 @@ package com.skillmatch.service;
 
 import com.skillmatch.domain.JobPosting;
 import com.skillmatch.repository.JobRepository;
-import com.skillmatch.repository.JobRepositoryImpl;
 
 import java.util.List;
 
 public class JobService {
-    private JobRepository jobRepository;
+    private final JobRepository jobRepository;
 
-    public JobService() {
-        this.jobRepository = new JobRepositoryImpl();
+    public JobService(JobRepository jobRepository) {
+        this.jobRepository = jobRepository;
     }
 
     public List<JobPosting> getAllJobs() {
