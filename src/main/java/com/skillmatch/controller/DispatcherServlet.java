@@ -24,6 +24,7 @@ import java.util.concurrent.Executors;
         "/login",
         "/logout",
         "/manage_jobs",
+        "/postings",
         "/profile",
         "/recommendations",
         "/register",
@@ -68,8 +69,9 @@ public class DispatcherServlet extends HttpServlet {
             addHandler("/login", new LoginServlet(authService));
             addHandler("/logout", new LogoutServlet());
             addHandler("/manage_jobs", new ManageJobsServlet(jobService, analyticsService));
+            addHandler("/postings", new PostingsServlet(jobService));
             addHandler("/profile", new ProfileServlet(profileService));
-            addHandler("/recommendations", new RecommendationServlet(recommendationService, userRepository));
+            addHandler("/recommendations", new RecommendationServlet(recommendationService, userRepository, executorService));
             addHandler("/register", new RegisterServlet(authService));
             addHandler("/reset_password", new ResetPasswordServlet(authService));
             addHandler("/verify_email", new VerifyEmailServlet(authService));

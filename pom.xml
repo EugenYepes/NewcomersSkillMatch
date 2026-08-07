@@ -33,6 +33,13 @@
             <version>0.4</version>
         </dependency>
 
+        <!-- JSTL — replaces JSP scriptlets with tag-based View logic -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>jstl</artifactId>
+            <version>1.2</version>
+        </dependency>
+
     </dependencies>
 
     <build>

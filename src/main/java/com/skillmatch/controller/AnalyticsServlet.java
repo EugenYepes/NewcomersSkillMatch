@@ -7,7 +7,6 @@ import com.skillmatch.service.AnalyticsService;
 import com.skillmatch.service.ClientService;
 
 import javax.servlet.AsyncContext;
-import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -30,7 +29,7 @@ public class AnalyticsServlet extends HttpServlet {
     }
 
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
         HttpSession session = request.getSession(false);
         if (session == null || session.getAttribute("user") == null) {
             response.sendRedirect(request.getContextPath() + "/login");
@@ -44,7 +43,7 @@ public class AnalyticsServlet extends HttpServlet {
         }
 
         final AsyncContext asyncContext = request.startAsync();
-        
+        // async way of retrieving the information
         executorService.submit(() -> {
             try {
                 // PR0027: Track number of applications per user
@@ -61,7 +60,7 @@ public class AnalyticsServlet extends HttpServlet {
 
                 asyncContext.dispatch("/analytics.jsp");
             } catch (Exception e) {
-                e.printStackTrace();
+                System.err.println(e.getMessage());
             }
         });
     }

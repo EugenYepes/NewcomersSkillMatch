@@ -38,7 +38,7 @@ public class LoginServlet extends HttpServlet {
             if (user.getRole() == Role.NEWCOMER) {
                 response.sendRedirect(request.getContextPath() + "/dashboard");
             } else if (user.getRole() == Role.COUNSELOR) {
-                response.sendRedirect(request.getContextPath() + "/postings.jsp");
+                response.sendRedirect(request.getContextPath() + "/postings");
             } else {
                 response.sendRedirect(request.getContextPath() + "/dashboard");
             }

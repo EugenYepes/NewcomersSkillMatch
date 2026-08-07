@@ -91,4 +91,14 @@ public class JobPosting {
 	public void setRequiredLanguages(List<String> requiredLanguages) {
 		this.requiredLanguages = requiredLanguages;
 	}
+
+	/** Convenience getter for JSTL EL — returns skills as a comma-separated string. */
+	public String getRequiredSkillsFormatted() {
+		return requiredSkills != null ? String.join(", ", requiredSkills) : "";
+	}
+
+	/** Convenience getter for JSTL EL — returns languages as a comma-separated string. */
+	public String getRequiredLanguagesFormatted() {
+		return requiredLanguages != null ? String.join(", ", requiredLanguages) : "";
+	}
 }

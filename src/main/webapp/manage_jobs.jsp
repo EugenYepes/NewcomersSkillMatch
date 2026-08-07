@@ -1,12 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ page import="com.skillmatch.domain.User" %>
-<%
-    User user = (User) session.getAttribute("user");
-    if (user == null || user.getRole().name().equals("NEWCOMER")) {
-        response.sendRedirect(request.getContextPath() + "/login");
-        return;
-    }
-%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <html>
 <head>
     <title>Create Job Posting</title>
@@ -22,24 +15,20 @@
             const container = document.getElementById(containerId);
             const div = document.createElement("div");
             div.className = "dynamic-item";
-            
             const input = document.createElement("input");
             input.type = "text";
             input.name = inputName;
             input.size = 30;
             input.required = true;
-            
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "remove-btn";
             btn.innerText = "Remove";
             btn.onclick = function() { container.removeChild(div); };
-            
             div.appendChild(input);
             div.appendChild(btn);
             container.appendChild(div);
         }
-        
         function removeExisting(btn) {
             btn.parentNode.parentNode.removeChild(btn.parentNode);
         }
@@ -48,16 +37,17 @@
 <body>
     <h2>Create New Job Posting</h2>
 
-    <% if ("true".equals(request.getParameter("success"))) { %>
+    <c:if test="${param.success eq 'true'}">
         <p style="color:green;">Job posting created successfully!</p>
-    <% } %>
-    <a href="${pageContext.request.contextPath}/clients">View Client Progress</a> | 
+    </c:if>
+
+    <a href="${pageContext.request.contextPath}/clients">View Client Progress</a> |
     <a href="${pageContext.request.contextPath}/analytics">View Analytics Dashboard</a> |
     <form action="${pageContext.request.contextPath}/logout" method="post" style="display:inline;">
         <button type="submit">Logout</button>
     </form>
 
-    <form action="${pageContext.request.contextPath}/manage-jobs" method="post">
+    <form action="${pageContext.request.contextPath}/manage_jobs" method="post">
         <fieldset>
             <legend>Job Details</legend>
             <label>Title:</label>
@@ -86,7 +76,6 @@
 
         <fieldset>
             <legend>Requirements</legend>
-            
             <div class="dynamic-list">
                 <label><strong>Skills:</strong></label>
                 <button type="button" onclick="addItem('skills-container', 'skills')">Add Skill</button>
@@ -112,6 +101,6 @@
     </form>
 
     <br>
-    <a href="${pageContext.request.contextPath}/postings.jsp">Back to Counselor Panel</a>
+    <a href="${pageContext.request.contextPath}/postings">Back to Counselor Panel</a>
 </body>
 </html>

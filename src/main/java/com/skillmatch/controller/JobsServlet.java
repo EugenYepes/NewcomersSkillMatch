@@ -13,7 +13,9 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class JobsServlet extends HttpServlet {
 
@@ -42,14 +44,18 @@ public class JobsServlet extends HttpServlet {
         }
 
         List<JobPosting> jobs = jobService.getAllJobs();
-        request.setAttribute("jobs", jobs);
-        request.setAttribute("applicationService", applicationService); // To check hasApplied in JSP
-        
-        // Log job type views
+
+        // Pre-compute applied job IDs in the Controller so the View stays logic-free
+        Set<Long> appliedJobIds = new HashSet<>();
         for (JobPosting job : jobs) {
+            if (applicationService.hasApplied(user.getId(), job.getId())) {
+                appliedJobIds.add(job.getId());
+            }
             analyticsService.logJobTypeView(job.getJobType());
         }
-        
+
+        request.setAttribute("jobs", jobs);
+        request.setAttribute("appliedJobIds", appliedJobIds);
         request.getRequestDispatcher("/jobs.jsp").forward(request, response);
     }
 }

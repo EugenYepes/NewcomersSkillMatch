@@ -1,63 +1,54 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ page import="com.skillmatch.domain.User" %>
-<%@ page import="com.skillmatch.domain.JobPosting" %>
-<%@ page import="java.util.List" %>
-<%
-    List<User> newcomers = (List<User>) request.getAttribute("newcomers");
-    List<JobPosting> recommendations = (List<JobPosting>) request.getAttribute("recommendations");
-%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <html>
 <head>
     <title>Personalized Recommendations</title>
 </head>
 <body>
     <h2>Personalized Recommendations</h2>
-    
+
     <form action="${pageContext.request.contextPath}/recommendations" method="get">
         <fieldset>
             <legend>Select Target Profile</legend>
             <label>Newcomer:</label>
             <select name="targetUserId" required>
                 <option value="">-- Select Newcomer --</option>
-                <% if (newcomers != null) {
-                    for (User newcomer : newcomers) {
-                        String selected = (request.getParameter("targetUserId") != null && request.getParameter("targetUserId").equals(String.valueOf(newcomer.getId()))) ? "selected" : "";
-                %>
-                        <option value="<%= newcomer.getId() %>" <%= selected %>><%= newcomer.getName() %> (<%= newcomer.getEmail() %>)</option>
-                <%  } 
-                   } %>
+                <c:forEach var="newcomer" items="${requestScope.newcomers}">
+                    <option value="${newcomer.id}"
+                        <c:if test="${param.targetUserId eq newcomer.id}">selected</c:if>>
+                        <c:out value="${newcomer.name}"/> (<c:out value="${newcomer.email}"/>)
+                    </option>
+                </c:forEach>
             </select>
         </fieldset>
 
         <fieldset>
-            <legend>Strategy & Filters</legend>
-            
+            <legend>Strategy &amp; Filters</legend>
+
             <label>Strategy:</label>
             <select name="strategy">
-                <option value="SKILL" <%= "SKILL".equals(request.getParameter("strategy")) ? "selected" : "" %>>Skill-Based</option>
-                <option value="LOCATION" <%= "LOCATION".equals(request.getParameter("strategy")) ? "selected" : "" %>>Location-Based</option>
+                <option value="SKILL"     <c:if test="${param.strategy eq 'SKILL'}">selected</c:if>>Skill-Based</option>
+                <option value="LOCATION"  <c:if test="${param.strategy eq 'LOCATION'}">selected</c:if>>Location-Based</option>
             </select><br><br>
 
             <label>Filter Location:</label>
-            <input type="text" name="location" value="<%= request.getParameter("location") != null ? request.getParameter("location") : "" %>"><br><br>
+            <input type="text" name="location" value="<c:out value='${param.location}'/>"><br><br>
 
             <label>Filter Job Type:</label>
-            <input type="text" name="jobType" value="<%= request.getParameter("jobType") != null ? request.getParameter("jobType") : "" %>"><br><br>
-            
+            <input type="text" name="jobType" value="<c:out value='${param.jobType}'/>"><br><br>
+
             <label>Filter Language:</label>
-            <input type="text" name="language" value="<%= request.getParameter("language") != null ? request.getParameter("language") : "" %>"><br><br>
+            <input type="text" name="language" value="<c:out value='${param.language}'/>"><br><br>
         </fieldset>
-        
+
         <button type="submit">Generate Recommendations</button>
     </form>
 
     <hr>
-    
+
     <h3>Results</h3>
-    <% if (recommendations != null) { 
-        if (recommendations.isEmpty()) { %>
-            <p>No matching jobs found.</p>
-    <%  } else { %>
+    <c:choose>
+        <c:when test="${not empty requestScope.recommendations}">
             <table border="1" cellpadding="5">
                 <tr>
                     <th>ID</th>
@@ -68,24 +59,28 @@
                     <th>Skills</th>
                     <th>Languages</th>
                 </tr>
-                <% for (JobPosting job : recommendations) { %>
+                <c:forEach var="job" items="${requestScope.recommendations}">
                     <tr>
-                        <td><%= job.getId() %></td>
-                        <td><%= job.getTitle() %></td>
-                        <td><%= job.getDescription() %></td>
-                        <td><%= job.getLocation() %></td>
-                        <td><%= job.getJobType() %></td>
-                        <td><%= job.getRequiredSkills() != null ? String.join(", ", job.getRequiredSkills()) : "" %></td>
-                        <td><%= job.getRequiredLanguages() != null ? String.join(", ", job.getRequiredLanguages()) : "" %></td>
+                        <td><c:out value="${job.id}"/></td>
+                        <td><c:out value="${job.title}"/></td>
+                        <td><c:out value="${job.description}"/></td>
+                        <td><c:out value="${job.location}"/></td>
+                        <td><c:out value="${job.jobType}"/></td>
+                        <td><c:out value="${job.requiredSkillsFormatted}"/></td>
+                        <td><c:out value="${job.requiredLanguagesFormatted}"/></td>
                     </tr>
-                <% } %>
+                </c:forEach>
             </table>
-    <%  }
-       } else { %>
-        <p>Please select a Newcomer and execute the engine.</p>
-    <% } %>
+        </c:when>
+        <c:when test="${requestScope.recommendations != null}">
+            <p>No matching jobs found.</p>
+        </c:when>
+        <c:otherwise>
+            <p>Please select a Newcomer and execute the engine.</p>
+        </c:otherwise>
+    </c:choose>
 
     <br>
-    <a href="${pageContext.request.contextPath}/postings.jsp">Back to Panel</a>
+    <a href="${pageContext.request.contextPath}/postings">Back to Panel</a>
 </body>
 </html>

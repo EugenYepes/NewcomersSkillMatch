@@ -43,7 +43,7 @@ public class ManageJobsServlet extends HttpServlet {
     }
 
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         HttpSession session = request.getSession(false);
         if (session == null || session.getAttribute("user") == null) {
             response.sendRedirect(request.getContextPath() + "/login");
@@ -88,6 +88,6 @@ public class ManageJobsServlet extends HttpServlet {
         
         analyticsService.logCounselorActivity(user.getId(), "Created job posting: " + title);
         
-        response.sendRedirect(request.getContextPath() + "/manage-jobs?success=true");
+        response.sendRedirect(request.getContextPath() + "/manage_jobs?success=true");
     }
 }

@@ -1,16 +1,14 @@
-<%@ page import="com.skillmatch.domain.User" %>
-<%@ page import="com.skillmatch.domain.Role" %>
-<%
-    User user = (User) session.getAttribute("user");
-    String contextPath = request.getContextPath();
-
-    if (user == null) {
-        response.sendRedirect(contextPath + "/login");
-    } else if (user.getRole() == Role.NEWCOMER) {
-        response.sendRedirect(contextPath + "/dashboard");
-    } else if (user.getRole() == Role.COUNSELOR) {
-        response.sendRedirect(contextPath + "/postings.jsp");
-    } else {
-        response.sendRedirect(contextPath + "/dashboard");
-    }
-%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%-- Smart entry point: redirect based on role, or to login if not authenticated --%>
+<c:choose>
+    <c:when test="${sessionScope.user == null}">
+        <c:redirect url="/login"/>
+    </c:when>
+    <c:when test="${sessionScope.user.role.name() == 'COUNSELOR'}">
+        <c:redirect url="/postings"/>
+    </c:when>
+    <c:otherwise>
+        <c:redirect url="/dashboard"/>
+    </c:otherwise>
+</c:choose>
